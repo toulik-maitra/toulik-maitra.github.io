@@ -1,0 +1,3 @@
+PyMOL License Notification
+Timestamp: 2026-12-01T16:12:00-08:00
+Notice: PyMOL (open-source) is used for 3D molecular visualization. Please review the PyMOL license terms at https://www.pymol.org/.

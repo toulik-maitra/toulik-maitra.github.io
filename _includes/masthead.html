@@ -1,23 +1,32 @@
-{% include base_path %}
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="Toulik Maitra Home">
+      <span class="site-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" width="30" height="30">
+          <path d="M32 4.5 L55.5 18 V46 L32 59.5 L8.5 46 V18 Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" opacity="0.9"/>
+          <path d="M32 10.5 L50.2 21 V43 L32 53.5 L13.8 43 V21 Z" stroke="currentColor" stroke-width="1" stroke-linejoin="round" opacity="0.32"/>
+          <path d="M19 22.5 H45" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M32 22.5 V34" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M21 43 V28.5 L32 37.5 L43 28.5 V43" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="14.5" r="1.65" fill="currentColor" opacity="0.72"/>
+        </svg>
+      </span>
+      <span class="site-brand__name">
+        <span class="ed-bold">Toulik</span><span class="ed-italic">Maitra</span>
+      </span>
+    </a>
 
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/">{{ site.title }}</a></li>
-          {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-              {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
-          {% endfor %}
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a class="site-nav__link {% if page.url == '/' or page.url == '/about/' %}is-active{% endif %}" href="{{ '/' | relative_url }}">Overview</a>
+      {% for link in site.data.navigation.main %}
+        {% assign is_current = false %}
+        {% if page.url == link.url %}{% assign is_current = true %}{% endif %}
+        <a class="site-nav__link {% if is_current %}is-active{% endif %}"
+           href="{% if link.url contains 'http' %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}"
+           {% if link.external %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.title }}</a>
+      {% endfor %}
+      <button id="theme-switch" class="theme-switch" type="button" aria-label="Toggle color theme"></button>
+    </nav>
   </div>
-</div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+</header>

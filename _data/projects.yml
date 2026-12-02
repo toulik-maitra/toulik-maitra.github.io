@@ -1,0 +1,87 @@
+# Research case studies synced with the Hairline project tray.
+# Optional media fields per project:
+#   media_image: "/assets/images/structures/..." -> PyMOL 3D structure or figure
+#   media_video: "/files/..."                    -> looping mp4/webm animation
+#   slides_url: "/files/..."                     -> direct "Slides" link
+
+- id: spark-polarizable-ff
+  number: "01"
+  short: "Polarizable FF"
+  status: "Merck Electronics · VOTCA · Collaboration"
+  domain: "Optical Modeling & Polarizable Force Fields"
+  title: "Atom-Resolved Polarizable Force Fields and Thin-Film Optical Anisotropy"
+  problem: "Atom-type Thole models lose accuracy on charged and S₁/T₁ excited OLED molecules, limiting pre-fabrication prediction of dielectric response and thin-film birefringence."
+  method: "Parameterized atom-specific polarizability tensors with explicit charge-flow dipoles from DFT across 76 OLED compounds, coupled to coarse-grained vapor deposition, refractive-index anisotropy (Δn = n_eo − n_o) validation against ellipsometry, and an equivariant local-frame GNN adopted into VOTCA."
+  media_image: "/assets/images/structures/tpbi_3d.png"
+  caption: "TPBi 3D structure (PyMOL ray-traced) used for conformer polarizability transferability and thin-film birefringence modeling."
+  links:
+    - label: "arXiv 2606.09647"
+      url: "https://doi.org/10.48550/arxiv.2606.09647"
+    - label: "VOTCA Release"
+      url: "https://www.votca.org/"
+
+- id: bdt-fluorination
+  number: "02"
+  short: "BDT Phonons"
+  status: "UC Davis · ORNL · Univ. of Kentucky"
+  domain: "Spectroscopy & Charge Transport"
+  title: "Selective Fluorination and Phonon Stiffening in Benzodithiophene Crystals"
+  problem: "Isolated geometric or frontier-orbital descriptors do not explain why selective fluorination enhances hole mobility across disordered organic crystals."
+  method: "Mapped inelastic neutron scattering spectra and projected the phonon density of states onto backbone subunits of fluorinated and unfluorinated BDT trimers (CCDC 2346983) using periodic DFT and transient localization theory."
+  media_image: "/assets/images/structures/bdt-f_3d.png"
+  caption: "Fluorinated benzodithiophene trimer 3D geometry (CCDC 2346983 reference) showing selective F-for-H substitution."
+  links:
+    - label: "ChemRxiv (2026)"
+      url: "https://doi.org/10.26434/chemrxiv.15006076/v2"
+    - label: "Chem. Mater. (2024)"
+      url: "https://doi.org/10.1021/acs.chemmater.4c00640"
+
+- id: svd-dynamic-disorder
+  number: "03"
+  short: "SVD Disorder"
+  status: "UC Davis · Iowa State · ORNL"
+  domain: "Molecular Crystals & Vibrational Analysis"
+  title: "Singular Value Decomposition of Phonon-Driven Dynamic Disorder"
+  problem: "Identifying which lattice vibrations govern thermal transfer-integral fluctuations (dynamic disorder) across hundreds of coupled crystal modes has remained difficult to isolate."
+  method: "Formulated an SVD projection transforming raw crystal phonon modes into ranked projected modes validated against inelastic neutron scattering across rubrene, pentacene, DNTT, and TIPS-pentacene."
+  media_image: "/assets/images/structures/rubrene_3d.png"
+  caption: "Rubrene 3D molecular geometry benchmarked for collective phonon-driven dynamic disorder."
+  links:
+    - label: "ChemRxiv (2026)"
+      url: "https://doi.org/10.26434/chemrxiv.15009367/v1"
+
+- id: spinel-photoelectrodes
+  number: "04"
+  short: "Spinel Oxides"
+  status: "Univ. of Calcutta · Jadavpur Univ. · IIT Kharagpur"
+  domain: "Photoelectrochemical Heterojunctions"
+  title: "Spinel Ferrite and Chalcogenide Core-Shell Photoelectrodes for Solar Water Splitting"
+  problem: "Single-phase metal oxide photoelectrodes suffer from rapid electron–hole recombination and narrow visible-light absorption in solar water splitting."
+  method: "Engineered solvothermal phase-change and facet-tailored ternary heterojunctions across CuFe₂O₄ nanoflakes, CdS/CoFe₂O₄@Fe₂O₃ nanospheres, CdS/NiFe₂O₄@α-Fe₂O₃ core-shells, and CdS/VSₓ@TiO₂ nanorods to optimize band alignment and charge separation."
+  media_image: "/assets/images/structures/cufe2o4_3d.png"
+  caption: "Spinel CuFe₂O₄ crystal lattice (Fd-3m unit cell, Cu tetrahedral and Fe octahedral coordination) synthesized via solvothermal etching."
+  links:
+    - label: "Energy & Fuels (2021)"
+      url: "https://doi.org/10.1021/acs.energyfuels.1c02090"
+    - label: "New J. Chem. (2021a)"
+      url: "https://doi.org/10.1039/d0nj06082h"
+    - label: "New J. Chem. (2021b)"
+      url: "https://doi.org/10.1039/d1nj00864a"
+    - label: "MRS Advances (2020)"
+      url: "https://doi.org/10.1557/adv.2020.316"
+
+- id: moo3-membrane-transport
+  number: "05"
+  short: "MoO₃ & Transport"
+  status: "Univ. of Calcutta"
+  domain: "Photovoltaic Electrodes & Transport Modeling"
+  title: "Ni-Doped α-MoO₃ Counter Electrodes and Membrane Transport Simulation"
+  problem: "Dye-sensitized solar cells depend on costly platinum counter electrodes, while industrial membrane separation modules require predictive mass-transfer models for fouling and flux control."
+  method: "Synthesized Ni-doped orthorhombic α-MoO₃ thin films as low-cost platinum replacements in DSSCs, and developed coupled hydrodynamic and mass-transfer simulations for a spinning basket membrane module recovering proteins from wastewater."
+  media_image: "/assets/images/structures/moo3_3d.png"
+  caption: "Orthorhombic α-MoO₃ layered crystal bilayer (Pbnm space group, MoO₆ octahedra) used in Ni-doped thin-film counter electrodes."
+  links:
+    - label: "Mater. Today Proc. (2020)"
+      url: "https://doi.org/10.1016/j.matpr.2020.07.531"
+    - label: "J. Water Process Eng. (2021)"
+      url: "https://doi.org/10.1016/j.jwpe.2021.102135"

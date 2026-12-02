@@ -1,30 +1,36 @@
 ---
 layout: archive
 title: "Teaching Experience"
+kicker: "UC Davis · 9 Courses · 4 Departments"
+subtitle: "Nine undergraduate courses taught across four UC Davis departments reaching over 1,000 students with a 4.7/5 average evaluation rating."
 permalink: /teaching/
-author_profile: true
 ---
 
-<section style="max-width:800px;margin:0 auto 2.5rem;font-family:'Inter',sans-serif;line-height:1.7;color:#222;">
-  <p>
-    I have taught 9 courses across 4 departments at UC Davis, from freshman general chemistry to
-    upper-division fluid mechanics and materials science. Teaching outside my own department was
-    a deliberate choice. It sharpened how I think about explanation.
-  </p>
-  <p>
-    The goal is always the same. Make abstract equations feel concrete. Students retain things
-    better when they watch a concept operate in something physical before meeting it in symbols.
-    Across these courses I've worked with hundreds of students, in every format from lab sections
-    to online review sessions. Course evaluation PDFs are linked in each entry below.
-  </p>
+<div class="liquid-glass feature-split" style="margin-bottom:2.75rem;" data-reveal>
+  <img src="/images/Teaching.jpg" alt="Toulik Maitra teaching at UC Davis" style="width:100%;height:280px;object-fit:cover;border-radius:10px;border:1px solid var(--border-subtle);filter:grayscale(85%) contrast(1.04);">
+  <div class="feature-split__copy">
+    <div class="section-kicker">Approach</div>
+    <h2 class="feature-split__title ed-heading">Physical Mechanisms Before Equations</h2>
+    <p class="feature-split__desc">
+      Teaching outside my home department across chemistry, materials science, biological engineering, and chemical engineering sharpened how I structure technical explanations. Students retain governing equations more reliably when they first examine the physical system and boundary assumptions those equations describe. Course evaluation PDFs are linked within each entry below.
+    </p>
+    <p class="cap-col__stack" style="margin-top:0.25rem;">9 Courses · 4 Departments · 4.7 / 5.0 Average Rating</p>
+  </div>
+</div>
 
-  <p style="text-align:center;margin:2rem 0;">
-    <img src="/images/Teaching.jpg" alt="" style="max-width:100%;height:auto;">
-  </p>
-</section>
-
-{% include base_path %}
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+<div class="course-list" data-reveal>
+  {% for post in site.teaching reversed %}
+    <article class="course-entry">
+      <div class="course-card__meta">{{ post.date | date: "%Y" }} · {{ post.venue }}</div>
+      <div>
+        <h2 class="course-card__title no-heading-split">
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </h2>
+        <div class="course-card__excerpt" style="margin-top:0.35rem;">
+          {{ post.excerpt | markdownify }}
+        </div>
+        <a class="course-card__link" style="display:inline-block;margin-top:0.55rem;" href="{{ post.url | relative_url }}">Read Notes &amp; Evaluation ↗</a>
+      </div>
+    </article>
+  {% endfor %}
+</div>

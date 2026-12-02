@@ -2,23 +2,24 @@
 layout: default
 ---
 
-{% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
-  {% include page__hero.html %}
+{% if page.title %}
+<section class="page-hero-wash ink-wash-hero" data-ink-wash="down">
+  <div class="shell-container">
+    {% if page.kicker %}
+    <p class="hero-eyebrow">{{ page.kicker }}</p>
+    {% endif %}
+    <h1 class="page-hero__title ed-heading">{{ page.title }}</h1>
+    {% if page.subtitle %}
+    <p class="page-hero__lead">{{ page.subtitle }}</p>
+    {% endif %}
+  </div>
+</section>
 {% endif %}
 
-{% if page.url != "/" and site.breadcrumbs %}
-  {% unless paginator %}
-    {% include breadcrumbs.html %}
-  {% endunless %}
-{% endif %}
-
-<div id="main" role="main">
-  {% include sidebar.html %}
-
-  <div class="archive">
-    {% unless page.header.overlay_color or page.header.overlay_image %}
-      <h1 class="page__title">{{ page.title }}</h1>
-    {% endunless %}
+<div class="page-shell page-shell--seamless">
+  <div class="shell-container">
     {{ content }}
   </div>
 </div>
+
+<div class="page-tail-wash" data-ink-wash="up" aria-hidden="true"></div>

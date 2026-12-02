@@ -1,0 +1,109 @@
+# Complete publications list verified via OpenAlex (Author ID: A5036939874)
+
+- year: 2026
+  badge: "First Author"
+  title: "Phonon Spectra Reveal How Selective Fluorination Enhances Hole Transport in Benzodithiophenes (BDT)"
+  authors_html: "<strong>T. Maitra</strong>, C.-W. Chiang, F. Maleki, M. A. Dettmann, K. J. Thorley, J. E. Anthony, A. J. Moulé"
+  authors: "T. Maitra, C.-W. Chiang, F. Maleki, M. A. Dettmann, K. J. Thorley, J. E. Anthony, A. J. Moulé"
+  venue: "ChemRxiv · Under Review at Advanced Functional Materials"
+  doi: "https://doi.org/10.26434/chemrxiv.15006076/v2"
+  featured: true
+
+- year: 2026
+  badge: "Preprint"
+  title: "Ab Initio Parametrization of Distributed Polarizable Force Fields"
+  authors_html: "F. Post, J.-P. Filling, <strong>T. Maitra</strong>, F. May, M. Wand, D. Andrienko"
+  authors: "F. Post, J.-P. Filling, T. Maitra, F. May, M. Wand, D. Andrienko"
+  venue: "arXiv 2606.09647"
+  doi: "https://doi.org/10.48550/arxiv.2606.09647"
+  featured: true
+
+- year: 2026
+  badge: "Preprint"
+  title: "Determining Which Phonons Affect Dynamic Disorder and Charge Mobility in Molecular Crystals"
+  authors_html: "C.-W. Chiang, <strong>T. Maitra</strong>, J. K. Mason, A. J. Moulé"
+  authors: "C.-W. Chiang, T. Maitra, J. K. Mason, A. J. Moulé"
+  venue: "ChemRxiv"
+  doi: "https://doi.org/10.26434/chemrxiv.15009367/v1"
+  featured: true
+
+- year: 2024
+  badge: "Journal"
+  title: "Design Rules to Optimize the Intermolecular and Long-Range Packing of Organic Semiconductor Crystals"
+  authors_html: "F. Maleki, K. J. Thorley, H. F. Iqbal, D. Vong, <strong>T. Maitra</strong>, A. J. Petty, L. L. Daemen, S. Parkin, O. D. Jurchescu, J. E. Anthony, A. J. Moulé"
+  authors: "F. Maleki, K. J. Thorley, H. F. Iqbal, D. Vong, T. Maitra, A. J. Petty, L. L. Daemen, S. Parkin, O. D. Jurchescu, J. E. Anthony, A. J. Moulé"
+  venue: "Chemistry of Materials, 36(9), 4794–4805"
+  doi: "https://doi.org/10.1021/acs.chemmater.4c00640"
+  featured: true
+
+- year: 2021
+  badge: "Journal"
+  title: "Solvothermal Etching-Assisted Phase and Morphology Tailoring in Highly Porous CuFe₂O₄ Nanoflake Photocathodes for Solar Water Splitting"
+  authors_html: "S. Maitra, S. Pal, <strong>T. Maitra</strong>, S. Halder, S. Roy"
+  authors: "S. Maitra, S. Pal, T. Maitra, S. Halder, S. Roy"
+  venue: "Energy & Fuels"
+  doi: "https://doi.org/10.1021/acs.energyfuels.1c02090"
+  featured: false
+
+- year: 2021
+  badge: "Journal"
+  title: "Superior Light Absorbing CdS/Vanadium Sulphide Nanowalls@TiO₂ Nanorod Ternary Heterojunction Photoanodes for Solar Water Splitting"
+  authors_html: "S. Maitra, S. Halder, <strong>T. Maitra</strong>, S. Roy"
+  authors: "S. Maitra, S. Halder, T. Maitra, S. Roy"
+  venue: "New Journal of Chemistry"
+  doi: "https://doi.org/10.1039/d0nj06082h"
+  featured: false
+
+- year: 2021
+  badge: "Journal"
+  title: "Solvothermal Phase Change Induced Morphology Transformation in CdS/CoFe₂O₄@Fe₂O₃ Hierarchical Nanosphere Arrays as Ternary Heterojunction Photoanodes for Solar Water Splitting"
+  authors_html: "S. Maitra, A. Sarkar, <strong>T. Maitra</strong>, S. Halder, K. Kargupta, S. Roy"
+  authors: "S. Maitra, A. Sarkar, T. Maitra, S. Halder, K. Kargupta, S. Roy"
+  venue: "New Journal of Chemistry"
+  doi: "https://doi.org/10.1039/d1nj00864a"
+  featured: false
+
+- year: 2021
+  badge: "Journal"
+  title: "Modeling, Simulation, and Characterization of Spinning Basket Membrane Module in Recovery of Proteins from Synthetic Wastewater"
+  authors_html: "K. Rana, <strong>T. Maitra</strong>, I. Saha, A. Saha, S. Gupta, D. Sarkar"
+  authors: "K. Rana, T. Maitra, I. Saha, A. Saha, S. Gupta, D. Sarkar"
+  venue: "Journal of Water Process Engineering"
+  doi: "https://doi.org/10.1016/j.jwpe.2021.102135"
+  featured: false
+
+- year: 2020
+  badge: "Journal"
+  title: "Nickel Doped Molybdenum Oxide Thin Film Counter Electrodes as a Low-Cost Replacement for Platinum in Dye Sensitized Solar Cells"
+  authors_html: "S. Maitra, S. Pal, S. Datta, <strong>T. Maitra</strong>, B. Dutta, S. Roy"
+  authors: "S. Maitra, S. Pal, S. Datta, T. Maitra, B. Dutta, S. Roy"
+  venue: "Materials Today Proceedings"
+  doi: "https://doi.org/10.1016/j.matpr.2020.07.531"
+  featured: false
+
+- year: 2020
+  badge: "Journal"
+  title: "Cadmium Sulphide Sensitized Crystal Facet Tailored Nanostructured Nickel Ferrite @ Hematite Core-Shell Ternary Heterojunction Photoanode for Photoelectrochemical Water Splitting"
+  authors_html: "S. Maitra, A. Sarkar, <strong>T. Maitra</strong>, S. Halder, S. Roy, K. Kargupta"
+  authors: "S. Maitra, A. Sarkar, T. Maitra, S. Halder, S. Roy, K. Kargupta"
+  venue: "MRS Advances"
+  doi: "https://doi.org/10.1557/adv.2020.316"
+  featured: false
+
+- year: 2021
+  badge: "Abstract"
+  title: "Ultrathin SnS₂ Nanosheet Decorated B-TiO₂ / TiO₂ Core-Shell Nanorods for Photoelectrochemical Water Splitting"
+  authors_html: "S. Maitra, S. Halder, <strong>T. Maitra</strong>, S. Roy"
+  authors: "S. Maitra, S. Halder, T. Maitra, S. Roy"
+  venue: "ECS Meeting Abstracts"
+  doi: "https://doi.org/10.1149/ma2021-02491432mtgabs"
+  featured: false
+
+- year: 2020
+  badge: "Abstract"
+  title: "CdS Sensitized Solvothermal Phase Change Assisted Synthesis of CoTiO₃ @ TiO₂ Nanorods as a Ternary Heterojunction Photoanode for Photoelectrochemical Water Splitting"
+  authors_html: "S. Maitra, <strong>T. Maitra</strong>, S. Pal, S. Roy"
+  authors: "S. Maitra, T. Maitra, S. Pal, S. Roy"
+  venue: "ECS Meeting Abstracts"
+  doi: "https://doi.org/10.1149/ma2020-02563749mtgabs"
+  featured: false

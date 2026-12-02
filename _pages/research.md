@@ -1,144 +1,195 @@
 ---
+layout: single
 permalink: /research/
-title: "Research"
-author_profile: true
+title: "Research & Awards"
+kicker: "UC Davis · Chemical Engineering"
+subtitle: "Connecting molecular vibrations, crystal packing, and atom-resolved polarizability to charge transport and OLED device behavior."
+wide: true
 ---
-<section id="research" style="max-width:800px;margin:auto;padding:2rem;font-family:'Inter',sans-serif;line-height:1.7;color:#222;">
 
-  <p>
-    I work on organic electronic materials. The core question is how molecular-level structure
-    determines the way charge moves through them, and what makes that relationship so difficult to
-    predict. Simulation and neutron spectroscopy are how I get at it.
-  </p>
-
-  <h2 style="margin-top:2rem;font-size:1.5rem;">Current projects</h2>
-
-  <div style="display:flex;gap:1.5rem;margin-top:1rem;flex-wrap:wrap;">
-    <div style="flex:1;min-width:260px;border:1px solid #ddd;border-radius:6px;padding:1.2rem;">
-      <div style="font-size:0.8rem;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.4rem;">University of California, Davis</div>
-      <div style="font-size:0.9rem;color:#666;margin-bottom:0.8rem;">with Adam J. Moulé</div>
-      <p style="margin:0;">
-        I work on phonon spectra in organic semiconductors, specifically how molecular vibrations and
-        structural disorder shape charge transport. Most people skip phonon spectroscopy in disordered
-        organic systems because it's hard to do well. My goal is to understand why.
-      </p>
-    </div>
-    <div style="flex:1;min-width:260px;border:1px solid #ddd;border-radius:6px;padding:1.2rem;">
-      <div style="font-size:0.8rem;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.4rem;">Max Planck Institute for Polymer Research</div>
-      <div style="font-size:0.9rem;color:#666;margin-bottom:0.8rem;">with Denis Andrienko and Paul W.M. Blom</div>
-      <p style="margin:0;">
-        Thermally activated delayed fluorescence (TADF) emitters for OLEDs. How molecular arrangement
-        drives photophysical behavior in these materials is not yet understood. I'm developing
-        polarizable force fields to work out that picture, and contributing to the
-        <a href="https://www.votca.org/" target="_blank">VOTCA</a> open-source software platform.
-        Get the structural correlation right, and the payoff is better OLED materials.
-      </p>
-    </div>
+<section class="liquid-glass feature-split" style="margin-bottom: 2.75rem;" data-reveal>
+  <div class="case-media" style="aspect-ratio: 16 / 10; margin-bottom: 0;">
+    <img src="/assets/images/structures/tpbi_3d.png" alt="PyMOL 3D structure of TPBi studied in arXiv 2606.09647">
   </div>
 
-  <h2 style="margin-top:2rem;font-size:1.5rem;">Questions that drive my research</h2>
-  <ul style="margin-left:1.5rem;">
-    <li>How do we design organic semiconductors with better charge carrier mobility, and can we predict it before synthesizing anything?</li>
-    <li>What can neutron spectroscopy tell us about disorder that optical methods can't reach?</li>
-    <li>How do polarizable force fields change what we can reliably predict for TADF emitters?</li>
-    <li>Where does computational cost become the real bottleneck, and how do we push that boundary?</li>
-  </ul>
+  <div class="feature-split__copy">
+    <div class="section-kicker">Latest Project · VOTCA Software</div>
+    <h2 class="feature-split__title ed-heading">Polarizable Force Fields &amp; GNN Surrogates</h2>
+    <p class="feature-split__desc">
+      With Denis Andrienko and Paul W. M. Blom, we parameterize atom-resolved polarizability tensors (local directional dipole responses to an applied electric field) across neutral, charged, and S₁/T₁ excited OLED states. Including explicit charge-flow dipoles captures molecular polarizabilities across TPBi conformers and feeds an equivariant graph neural network surrogate integrated into <a href="https://www.votca.org/" target="_blank" rel="noopener noreferrer" style="border-bottom:1px solid var(--border-strong);">VOTCA</a>.
+    </p>
+    <div class="hero-actions" style="margin-bottom:0;margin-top:0.25rem;">
+      <a class="btn-pill btn-pill--primary" href="https://doi.org/10.48550/arxiv.2606.09647" target="_blank" rel="noopener noreferrer">
+        Read arXiv 2606.09647 ↗
+      </a>
+      <a class="btn-pill liquid-glass" href="https://www.votca.org/" target="_blank" rel="noopener noreferrer">
+        VOTCA Release ↗
+      </a>
+    </div>
+  </div>
+</section>
 
-  <h2 style="margin-top:2rem;font-size:1.5rem;">Skills and tools</h2>
-  <ul style="margin-left:1.5rem;">
-    <li>Spectroscopy: inelastic neutron scattering (INS), optical spectroscopy</li>
-    <li>Simulation: molecular dynamics (GROMACS, LAMMPS), DFT, force field development</li>
-    <li>Software: VOTCA, Python, Bash, LaTeX</li>
-    <li>Methods: polarizable force fields, phonon analysis, quantum chemical calculations</li>
-  </ul>
+<div class="open-two-col" data-reveal>
+  <div class="cap-col">
+    <div class="section-kicker">Research Questions</div>
+    <h2 class="cap-col__title no-heading-split" style="margin-bottom:0.65rem;">Core Open Problems</h2>
+    <ul class="clean-list">
+      <li>How can we predict organic semiconductor charge mobility from crystal structure prior to synthesis?</li>
+      <li>Which vibrational modes govern dynamic disorder in inelastic neutron scattering spectra that optical spectroscopy cannot resolve?</li>
+      <li>How do atom-resolved polarizability tensors improve predictions for charged and excited states in TADF emitters?</li>
+      <li>Where can equivariant machine-learning surrogates remove first-principles parameterization bottlenecks without losing physical interpretability?</li>
+    </ul>
+  </div>
 
-  <h2 style="margin-top:2rem;font-size:1.5rem;">Awards and honors</h2>
+  <div class="cap-col">
+    <div class="section-kicker">Methods</div>
+    <h2 class="cap-col__title no-heading-split" style="margin-bottom:0.65rem;">Computational &amp; Experimental Stack</h2>
+    <ul class="clean-list">
+      <li><strong style="color:var(--ink);">Spectroscopy</strong> · Inelastic neutron scattering (INS), optical ellipsometry and refractive-index anisotropy, UV–Vis, photoluminescence (PL), Raman, FTIR, XPS, and electrochemical impedance spectroscopy (EIS)</li>
+      <li><strong style="color:var(--ink);">Electronic Structure &amp; MD</strong> · Periodic DFT, TD-DFT, GROMACS, LAMMPS, damped induced-dipole force fields</li>
+      <li><strong style="color:var(--ink);">Analysis &amp; ML</strong> · Singular value decomposition of electron–phonon coupling, equivariant GNNs, Bayesian inference</li>
+      <li><strong style="color:var(--ink);">Software</strong> · VOTCA, Python, RDKit, MATLAB, Bash, LaTeX</li>
+    </ul>
+  </div>
+</div>
 
-  <table style="width:100%;border-collapse:collapse;margin-top:0.5rem;">
-    <tbody>
-      <tr style="border-bottom:1px solid #eee;">
-        <td style="padding:0.6rem 0.4rem;font-weight:600;">UC Davis Dissertation Fellowship</td>
-        <td style="padding:0.6rem 0.4rem;color:#555;">Graduate Studies, UC Davis</td>
-        <td style="padding:0.6rem 0.4rem;color:#888;white-space:nowrap;">Mar 2026</td>
-      </tr>
-      <tr>
-        <td colspan="3" style="padding:0.2rem 0.4rem 0.8rem;font-size:0.9rem;color:#666;">~$71k covering stipend, tuition, and research allowance for one year.</td>
-      </tr>
-      <tr style="border-bottom:1px solid #eee;">
-        <td style="padding:0.6rem 0.4rem;font-weight:600;">DMP Ovshinsky Travel Grant</td>
-        <td style="padding:0.6rem 0.4rem;color:#555;">APS Division of Materials Physics</td>
-        <td style="padding:0.6rem 0.4rem;color:#888;white-space:nowrap;">2026</td>
-      </tr>
-      <tr>
-        <td colspan="3" style="padding:0.2rem 0.4rem 0.8rem;font-size:0.9rem;color:#666;">$750 travel reimbursement to attend the 2026 APS Global Physics Summit.</td>
-      </tr>
-      <tr style="border-bottom:1px solid #eee;">
-        <td style="padding:0.6rem 0.4rem;font-weight:600;">Max Planck Institute Fellowship</td>
-        <td style="padding:0.6rem 0.4rem;color:#555;">Graduate Studies, UC Davis</td>
-        <td style="padding:0.6rem 0.4rem;color:#888;white-space:nowrap;">Jul 2025</td>
-      </tr>
-      <tr>
-        <td colspan="3" style="padding:0.2rem 0.4rem 0.8rem;font-size:0.9rem;color:#666;">~$5k covering tuition for one quarter.</td>
-      </tr>
-      <tr style="border-bottom:1px solid #eee;">
-        <td style="padding:0.6rem 0.4rem;font-weight:600;">UC Davis Graduate Research Award</td>
-        <td style="padding:0.6rem 0.4rem;color:#555;">Graduate Studies, UC Davis</td>
-        <td style="padding:0.6rem 0.4rem;color:#888;white-space:nowrap;">Mar 2025</td>
-      </tr>
-      <tr>
-        <td colspan="3" style="padding:0.2rem 0.4rem 0.8rem;font-size:0.9rem;color:#666;">$3k for research supplies.</td>
-      </tr>
-      <tr style="border-bottom:1px solid #eee;">
-        <td style="padding:0.6rem 0.4rem;font-weight:600;">1st Place at Eureka, Kshitij 2020</td>
-        <td style="padding:0.6rem 0.4rem;color:#555;">IIT Kharagpur</td>
-        <td style="padding:0.6rem 0.4rem;color:#888;white-space:nowrap;">Feb 2020</td>
-      </tr>
-      <tr>
-        <td colspan="3" style="padding:0.2rem 0.4rem 0.8rem;font-size:0.9rem;color:#666;">Techno-innovation competition at IIT Kharagpur's annual technical festival.</td>
-      </tr>
-      <tr style="border-bottom:1px solid #eee;">
-        <td style="padding:0.6rem 0.4rem;font-weight:600;">Top 25 Teams in India, Empresario 2020</td>
-        <td style="padding:0.6rem 0.4rem;color:#555;">E-Cell IIT Kharagpur</td>
-        <td style="padding:0.6rem 0.4rem;color:#888;white-space:nowrap;">Jan 2020</td>
-      </tr>
-      <tr>
-        <td colspan="3" style="padding:0.2rem 0.4rem 0.8rem;font-size:0.9rem;color:#666;">Selected from 1,400 teams across India in a global entrepreneurship event.</td>
-      </tr>
-      <tr style="border-bottom:1px solid #eee;">
-        <td style="padding:0.6rem 0.4rem;font-weight:600;">1st Place at Azeotropy Entrepreneurship Competition</td>
-        <td style="padding:0.6rem 0.4rem;color:#555;">IIT Bombay</td>
-        <td style="padding:0.6rem 0.4rem;color:#888;white-space:nowrap;">Mar 2019</td>
-      </tr>
-      <tr>
-        <td colspan="3" style="padding:0.2rem 0.4rem 0.8rem;font-size:0.9rem;color:#666;">Nanotechnology theme; developed a novel nicotine delivery concept with a supporting business case.</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h2 style="margin-top:2rem;font-size:1.5rem;">Conferences</h2>
-
-  <h3 class="no-heading-split" style="margin-top:1.5rem;font-size:1.1rem;font-family:'Inter',sans-serif;font-style:normal;font-weight:bold;text-transform:none;">APS March Meeting 2026, Denver, CO</h3>
-  <ul style="margin-left:1.5rem;">
-    <li><em>Talk:</em> Understanding the effect of fluorination on charge transport in organic semiconductors</li>
-    <li><em>Poster:</em> Structural effects of TADF molecules on device performance</li>
-  </ul>
-
-  <h3 class="no-heading-split" style="margin-top:1.5rem;font-size:1.1rem;font-family:'Inter',sans-serif;font-style:normal;font-weight:bold;text-transform:none;">ACS Spring 2026, Atlanta, GA</h3>
-  <ul style="margin-left:1.5rem;">
-    <li><em>Talk:</em> Understanding structure and phonon signatures using a voxelization approach to MD simulations</li>
-    <li><em>Talk:</em> Structural effects of TADF molecules on device performance</li>
-  </ul>
-
-  <h3 class="no-heading-split" style="margin-top:1.5rem;font-size:1.1rem;font-family:'Inter',sans-serif;font-style:normal;font-weight:bold;text-transform:none;">Gordon Research Seminar (GRS) / Gordon Research Conference (GRC): Electronic Processes in Organic Materials 2026, Italy</h3>
-  <ul style="margin-left:1.5rem;">
-    <li>Selected as speaker (GRS) and poster presenter (GRC)</li>
-  </ul>
-
-  <div style="margin-top:2rem;">
-    <a href="https://scholar.google.com/citations?user=uno6C3UAAAAJ&sortby=pubdate" target="_blank"
-       style="display:inline-block;padding:0.5rem 1.2rem;background:#333;color:#fff;border-radius:4px;text-decoration:none;font-size:0.95rem;">
-      Google Scholar
+<section class="section-block" style="padding-top:3rem;" data-reveal>
+  <div class="section-header" style="margin-bottom:1.5rem;">
+    <div>
+      <div class="section-kicker">Complete Archive</div>
+      <h2 class="section-title ed-heading">All Publications</h2>
+    </div>
+    <a class="btn-pill liquid-glass" href="https://scholar.google.com/citations?user=uno6C3UAAAAJ&sortby=pubdate" target="_blank" rel="noopener noreferrer">
+      Google Scholar ↗
     </a>
   </div>
 
+  <div class="pub-ledger">
+    {% for pub in site.data.publications %}
+      <a class="pub-row" href="{{ pub.doi }}" target="_blank" rel="noopener noreferrer">
+        <span class="pub-row__year">{{ pub.year }}</span>
+        <div>
+          <h3 class="pub-row__title no-heading-split">{{ pub.title }}</h3>
+          <p class="pub-row__authors">{{ pub.authors_html }}</p>
+          <span class="pub-row__venue">{{ pub.venue }}</span>
+        </div>
+        <span class="pub-row__action">
+          <span class="pub-badge {% if pub.badge == 'First Author' %}pub-badge--first{% endif %}">{{ pub.badge }}</span>
+          <span class="pub-arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section-block" style="padding-top:3rem;" data-reveal>
+  <div class="section-header" style="margin-bottom:1.25rem;">
+    <div>
+      <div class="section-kicker">Recognition</div>
+      <h2 class="section-title ed-heading">Awards and Honors</h2>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <tbody>
+      <tr>
+        <td>
+          <span class="data-table__title"><a href="https://engineering.ucdavis.edu/news/beyond-silicon-modeling-materials-behind-future-electronics" target="_blank" rel="noopener noreferrer" style="border-bottom:1px solid var(--border-strong);">Beyond Silicon: Modeling Materials Behind Future Electronics ↗</a></span>
+          <span class="data-table__sub">UC Davis College of Engineering · Press Feature on organic semiconductor modeling</span>
+        </td>
+        <td class="data-table__date">Feature</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="data-table__title">UC Davis Dissertation Fellowship</span>
+          <span class="data-table__sub">Graduate Studies, UC Davis · Top 1% (~$71k stipend, tuition, and research allowance for one year)</span>
+        </td>
+        <td class="data-table__date">Mar 2026</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="data-table__title">DMP Ovshinsky Travel Grant</span>
+          <span class="data-table__sub">APS Division of Materials Physics · $750 travel support for the 2026 APS Global Physics Summit</span>
+        </td>
+        <td class="data-table__date">2026</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="data-table__title">Max Planck Institute Fellowship</span>
+          <span class="data-table__sub">Graduate Studies, UC Davis · Fellowship award</span>
+        </td>
+        <td class="data-table__date">Jul 2025</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="data-table__title">UC Davis Graduate Research Award</span>
+          <span class="data-table__sub">Graduate Studies, UC Davis · $3k grant for research supplies</span>
+        </td>
+        <td class="data-table__date">Mar 2025</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="data-table__title">Outstanding Poster, CHMS Symposium</span>
+          <span class="data-table__sub">Department of Chemical Engineering, UC Davis</span>
+        </td>
+        <td class="data-table__date">2023</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="data-table__title">1st Place, Eureka at Kshitij 2020</span>
+          <span class="data-table__sub">IIT Kharagpur · Annual technical innovation competition</span>
+        </td>
+        <td class="data-table__date">Feb 2020</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="data-table__title">Top 25 Teams in India, Empresario 2020</span>
+          <span class="data-table__sub">E-Cell IIT Kharagpur · Selected from 1,400 teams nationwide</span>
+        </td>
+        <td class="data-table__date">Jan 2020</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="data-table__title">1st Place, Azeotropy Entrepreneurship Competition</span>
+          <span class="data-table__sub">IIT Bombay · Nanotechnology innovation and technical feasibility study</span>
+        </td>
+        <td class="data-table__date">Mar 2019</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section-block" style="padding-top:3rem;padding-bottom:0;" data-reveal>
+  <div class="section-header" style="margin-bottom:1.5rem;">
+    <div>
+      <div class="section-kicker">Presentations</div>
+      <h2 class="section-title ed-heading">Selected Conferences</h2>
+    </div>
+  </div>
+
+  <div class="cap-columns">
+    <div class="cap-col">
+      <span class="cap-col__num">2026 · Denver, CO</span>
+      <h3 class="cap-col__title no-heading-split">APS March Meeting 2026</h3>
+      <ul class="clean-list">
+        <li><em>Talk</em> · Understanding the effect of fluorination on charge transport in organic semiconductors</li>
+        <li><em>Poster</em> · Structural effects of TADF molecules on device performance</li>
+      </ul>
+    </div>
+
+    <div class="cap-col">
+      <span class="cap-col__num">2026 · Atlanta, GA</span>
+      <h3 class="cap-col__title no-heading-split">ACS Spring 2026</h3>
+      <ul class="clean-list">
+        <li><em>Talk</em> · Understanding structure and phonon signatures using a voxelization approach to MD simulations</li>
+        <li><em>Talk</em> · Structural effects of TADF molecules on device performance</li>
+      </ul>
+    </div>
+
+    <div class="cap-col">
+      <span class="cap-col__num">2026 · Italy</span>
+      <h3 class="cap-col__title no-heading-split">Gordon Research Seminar &amp; Conference</h3>
+      <p class="cap-col__desc">Electronic Processes in Organic Materials. Selected as speaker (GRS) and poster presenter (GRC).</p>
+    </div>
+  </div>
 </section>

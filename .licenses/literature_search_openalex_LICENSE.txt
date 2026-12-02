@@ -1,0 +1,4 @@
+OpenAlex API Terms of Use Notification
+Timestamp: 2026-12-01T15:14:30-08:00
+Notice: Please check the terms of use at https://help.openalex.org/ and always verify the license of any papers retrieved via OpenAlex for any restrictions.
+

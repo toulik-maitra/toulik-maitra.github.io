@@ -8,22 +8,52 @@ wide: true
 ---
 
 <section class="liquid-glass feature-split" style="margin-bottom: 2.75rem;" data-reveal>
-  <div class="case-media" style="aspect-ratio: 16 / 10; margin-bottom: 0;">
-    <img src="/assets/images/structures/tpbi_3d.png" alt="PyMOL 3D structure of TPBi studied in arXiv 2606.09647">
+  <div>
+    <div class="case-media" style="aspect-ratio: 1200 / 620; margin-bottom: 0.55rem;" data-media-container>
+      <div class="media-switch" role="tablist" aria-label="Polymer animation switcher">
+        <button type="button"
+                class="media-switch__btn is-active"
+                role="tab"
+                aria-selected="true"
+                data-media-variant
+                data-mp4="/assets/media/p3ht_web_animation/p3ht_glass_modes.mp4"
+                data-webm="/assets/media/p3ht_web_animation/p3ht_glass_modes.webm"
+                data-poster="/assets/media/p3ht_web_animation/p3ht_glass_modes_poster.png"
+                data-caption="P3HT finite-temperature polymer packing and coupled vibrational modes validated against inelastic neutron scattering.">
+          P3HT
+        </button>
+        <button type="button"
+                class="media-switch__btn"
+                role="tab"
+                aria-selected="false"
+                data-media-variant
+                data-mp4="/assets/media/dpp_website_animation/pdpp3t_modes_showcase.mp4"
+                data-webm="/assets/media/dpp_website_animation/pdpp3t_modes_showcase.webm"
+                data-poster="/assets/media/dpp_website_animation/pdpp3t_modes_poster.png"
+                data-caption="PDPP3T stacked polymer crystal and key π-stack shear, side-chain torsion, and backbone polaron vibrational modes.">
+          PDPP3T
+        </button>
+      </div>
+      <video autoplay loop muted playsinline preload="metadata" poster="/assets/media/p3ht_web_animation/p3ht_glass_modes_poster.png" data-variant-video>
+        <source src="/assets/media/p3ht_web_animation/p3ht_glass_modes.mp4" type="video/mp4">
+        <source src="/assets/media/p3ht_web_animation/p3ht_glass_modes.webm" type="video/webm">
+      </video>
+    </div>
+    <p class="case-media__caption" style="margin-bottom:0;" data-media-caption>P3HT finite-temperature polymer packing and coupled vibrational modes validated against inelastic neutron scattering.</p>
   </div>
 
   <div class="feature-split__copy">
-    <div class="section-kicker">Latest Project · VOTCA Software</div>
-    <h2 class="feature-split__title ed-heading">Polarizable Force Fields &amp; GNN Surrogates</h2>
+    <div class="section-kicker">Latest Project · Neutron Spectroscopy &amp; ML-MD</div>
+    <h2 class="feature-split__title ed-heading">Side-Chain Interlocking in Conducting Polymers</h2>
     <p class="feature-split__desc">
-      With Denis Andrienko and Paul W. M. Blom, we parameterize atom-resolved polarizability tensors (local directional dipole responses to an applied electric field) across neutral, charged, and S₁/T₁ excited OLED states. Including explicit charge-flow dipoles captures molecular polarizabilities across TPBi conformers and feeds an equivariant graph neural network surrogate integrated into <a href="https://www.votca.org/" target="_blank" rel="noopener noreferrer" style="border-bottom:1px solid var(--border-strong);">VOTCA</a>.
+      Pairing inelastic neutron scattering from cryogenic to room temperature with quantum calculations, machine-learned full-atom simulations, and selective deuteration across P3HT and PDPP3T, we show that interlocking alkyl side chains supply 96% of the interchain shear restraint in P3HT (83–97% in PDPP3T), boosting intrinsic charge mobility by more than 10× while governing room-temperature packing stability and explaining why deuteration leaves intrinsic single-crystal transport nearly unchanged.
     </p>
     <div class="hero-actions" style="margin-bottom:0;margin-top:0.25rem;">
-      <a class="btn-pill btn-pill--primary" href="https://doi.org/10.48550/arxiv.2606.09647" target="_blank" rel="noopener noreferrer">
-        Read arXiv 2606.09647 ↗
+      <a class="btn-pill btn-pill--primary" href="/#projects">
+        Explore All 7 Projects →
       </a>
-      <a class="btn-pill liquid-glass" href="https://www.votca.org/" target="_blank" rel="noopener noreferrer">
-        VOTCA Release ↗
+      <a class="btn-pill liquid-glass" href="https://doi.org/10.48550/arxiv.2606.09647" target="_blank" rel="noopener noreferrer">
+        Recent arXiv 2606.09647 ↗
       </a>
     </div>
   </div>

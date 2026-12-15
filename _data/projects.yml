@@ -1,11 +1,49 @@
 # Research case studies synced with the Hairline project tray.
-# Optional media fields per project:
-#   media_image: "/assets/images/structures/..." -> PyMOL 3D structure or figure
-#   media_video: "/files/..."                    -> looping mp4/webm animation
-#   slides_url: "/files/..."                     -> direct "Slides" link
+# Newest projects are always placed at the top.
+# Media fields per project:
+#   media_variants: list of { label, mp4, webm, poster, caption } for multi-system animations
+#   media_video / media_webm / media_poster -> single looping animation
+#   media_image -> PyMOL flat-matte Nature/Nucleo 3D structure render (1200x620)
+#   slides_url  -> optional direct "Slides" link
+
+- id: polymer-sidechain-locking
+  number: "01"
+  short: "P3HT & DPP"
+  status: "UC Davis · ORNL"
+  domain: "Conducting Polymers & Neutron Spectroscopy"
+  title: "Side-Chain Interlocking and Charge Transport in Conducting Polymers"
+  problem: "Charge moves nearly 100 times faster along a single conjugated chain than between stacked neighbors in printed organic semiconductors such as P3HT and PDPP3T, where room-temperature interchain sliding disrupts charge flow. Flexible alkyl side chains were long treated as transport-inactive solubilizing groups, leaving unresolved why P3HT adopts looser amorphous packing at room temperature and why earlier deuteration experiments reported up to 20-fold mobility drops."
+  method: "Paired inelastic neutron scattering from cryogenic to room temperature with quantum calculations, machine-learned full-atom simulations, and selective side-chain deuteration across P3HT and PDPP3T. Interlocking side chains supply 96% of the force restraining interchain sliding in P3HT (and 83–97% of interchain shear stiffness in PDPP3T), increasing intrinsic charge mobility by more than 10 times while steering room-temperature P3HT toward looser packing through side-chain conformational flexibility. Deuteration alters single-crystal P3HT mobility by less than 15% and leaves PDPP3T transport unchanged because interchain shear depends on contact stiffness and heavier backbone atoms rather than side-chain mass."
+  media_variants:
+    - label: "P3HT"
+      mp4: "/assets/media/p3ht_web_animation/p3ht_glass_modes.mp4"
+      webm: "/assets/media/p3ht_web_animation/p3ht_glass_modes.webm"
+      poster: "/assets/media/p3ht_web_animation/p3ht_glass_modes_poster.png"
+      caption: "P3HT finite-temperature polymer packing and coupled vibrational modes validated against inelastic neutron scattering."
+    - label: "PDPP3T"
+      mp4: "/assets/media/dpp_website_animation/pdpp3t_modes_showcase.mp4"
+      webm: "/assets/media/dpp_website_animation/pdpp3t_modes_showcase.webm"
+      poster: "/assets/media/dpp_website_animation/pdpp3t_modes_poster.png"
+      caption: "PDPP3T stacked polymer crystal and key π-stack shear, side-chain torsion, and backbone polaron vibrational modes."
+  caption: "P3HT finite-temperature polymer packing and coupled vibrational modes validated against inelastic neutron scattering."
+  footnote: "Manuscript in Preparation · Neutron Scattering & Machine-Learned MD"
+
+- id: nbtatihf-lattice-dynamics
+  number: "02"
+  short: "NbTaTiHf Alloy"
+  status: "UC Davis · ORNL"
+  domain: "Refractory Alloys & Lattice Dynamics"
+  title: "Cryogenic Neutron Mapping of Short-Range Lattice Dynamics in NbTaTiHf"
+  problem: "Alloys of niobium, tantalum, titanium, and hafnium maintain strength and fracture resistance from −196 °C to 1,200 °C, while standard models predict sub-nanometer hafnium clustering during annealing at 800 °C. Verifying whether those clusters form is difficult because heavy constituent metals look nearly identical to standard short-range probes."
+  method: "Cooled samples heat-treated between 800 °C and 1,400 °C below −260 °C to freeze thermal motion and mapped atomic positions and crystal vibrations on the same specimens from single bonds to tens of nanometers using neutron beams and DFT harmonic lattice dynamics. Slow diffusion of surrounding Nb and Ta atoms arrests tight Hf clustering at 800 °C, while local Hf–Hf bond softening of 12% is compensated by 4% stiffening of surrounding Nb bonds, keeping nearest-neighbor bond lengths and overall crystal vibrations invariant across all four heat treatments."
+  media_video: "/assets/media/metal_website_animation/nbta_tihf_mechanisms.mp4"
+  media_webm: "/assets/media/metal_website_animation/nbta_tihf_mechanisms.webm"
+  media_poster: "/assets/media/metal_website_animation/nbta_tihf_mechanisms_poster.png"
+  caption: "Relaxed 128-atom BCC Nb₄₅Ta₂₅Ti₁₅Hf₁₅ supercell and DFT harmonic eigenvectors illustrating local Hf softening and ⟨111⟩ Nb/Ta compensation."
+  footnote: "Manuscript in Preparation · Cryogenic Neutron Scattering & DFT"
 
 - id: spark-polarizable-ff
-  number: "01"
+  number: "03"
   short: "Polarizable FF"
   status: "Merck Electronics · VOTCA · Collaboration"
   domain: "Optical Modeling & Polarizable Force Fields"
@@ -13,7 +51,7 @@
   problem: "Atom-type Thole models lose accuracy on charged and S₁/T₁ excited OLED molecules, limiting pre-fabrication prediction of dielectric response and thin-film birefringence."
   method: "Parameterized atom-specific polarizability tensors with explicit charge-flow dipoles from DFT across 76 OLED compounds, coupled to coarse-grained vapor deposition, refractive-index anisotropy (Δn = n_eo − n_o) validation against ellipsometry, and an equivariant local-frame GNN adopted into VOTCA."
   media_image: "/assets/images/structures/tpbi_3d.png"
-  caption: "TPBi 3D structure (PyMOL ray-traced) used for conformer polarizability transferability and thin-film birefringence modeling."
+  caption: "TPBi 3D molecular geometry (flat-matte PyMOL render) used for conformer polarizability transferability and thin-film birefringence modeling."
   links:
     - label: "arXiv 2606.09647"
       url: "https://doi.org/10.48550/arxiv.2606.09647"
@@ -21,7 +59,7 @@
       url: "https://www.votca.org/"
 
 - id: bdt-fluorination
-  number: "02"
+  number: "04"
   short: "BDT Phonons"
   status: "UC Davis · ORNL · Univ. of Kentucky"
   domain: "Spectroscopy & Charge Transport"
@@ -37,7 +75,7 @@
       url: "https://doi.org/10.1021/acs.chemmater.4c00640"
 
 - id: svd-dynamic-disorder
-  number: "03"
+  number: "05"
   short: "SVD Disorder"
   status: "UC Davis · Iowa State · ORNL"
   domain: "Molecular Crystals & Vibrational Analysis"
@@ -51,7 +89,7 @@
       url: "https://doi.org/10.26434/chemrxiv.15009367/v1"
 
 - id: spinel-photoelectrodes
-  number: "04"
+  number: "06"
   short: "Spinel Oxides"
   status: "Univ. of Calcutta · Jadavpur Univ. · IIT Kharagpur"
   domain: "Photoelectrochemical Heterojunctions"
@@ -71,7 +109,7 @@
       url: "https://doi.org/10.1557/adv.2020.316"
 
 - id: moo3-membrane-transport
-  number: "05"
+  number: "07"
   short: "MoO₃ & Transport"
   status: "Univ. of Calcutta"
   domain: "Photovoltaic Electrodes & Transport Modeling"

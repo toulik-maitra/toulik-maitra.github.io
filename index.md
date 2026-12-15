@@ -128,7 +128,7 @@ redirect_from:
         <div class="hl-plate liquid-glass" data-hl-figure="project-riffle">
           <div class="hl-plate__bar">
             <span class="hl-name">Projects</span>
-            <span class="hl-read">01 · Polarizable FF</span>
+            <span class="hl-read">01 · P3HT &amp; DPP</span>
           </div>
           <div class="hl-stage"></div>
           <div class="hl-plate__foot">
@@ -164,15 +164,39 @@ redirect_from:
 
             <h3 class="case-panel__title no-heading-split">{{ proj.title }}</h3>
 
-            <div class="case-media">
-              {% if proj.media_video %}
-                <video src="{{ proj.media_video }}" autoplay loop muted playsinline></video>
+            <div class="case-media" data-media-container>
+              {% if proj.media_variants %}
+                {% assign first_v = proj.media_variants | first %}
+                <div class="media-switch" role="tablist" aria-label="Polymer animation switcher">
+                  {% for v in proj.media_variants %}
+                    <button type="button"
+                            class="media-switch__btn {% if forloop.first %}is-active{% endif %}"
+                            role="tab"
+                            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                            data-media-variant
+                            data-mp4="{{ v.mp4 }}"
+                            data-webm="{{ v.webm }}"
+                            data-poster="{{ v.poster }}"
+                            data-caption="{{ v.caption | escape }}">
+                      {{ v.label }}
+                    </button>
+                  {% endfor %}
+                </div>
+                <video autoplay loop muted playsinline preload="metadata" poster="{{ first_v.poster }}" data-variant-video>
+                  <source src="{{ first_v.mp4 }}" type="video/mp4">
+                  {% if first_v.webm %}<source src="{{ first_v.webm }}" type="video/webm">{% endif %}
+                </video>
+              {% elsif proj.media_video %}
+                <video autoplay loop muted playsinline preload="metadata" {% if proj.media_poster %}poster="{{ proj.media_poster }}"{% endif %}>
+                  <source src="{{ proj.media_video }}" type="video/mp4">
+                  {% if proj.media_webm %}<source src="{{ proj.media_webm }}" type="video/webm">{% endif %}
+                </video>
               {% elsif proj.media_image %}
                 <img src="{{ proj.media_image }}" alt="{{ proj.title }}">
               {% endif %}
             </div>
             {% if proj.caption %}
-              <p class="case-media__caption">{{ proj.caption }}</p>
+              <p class="case-media__caption" data-media-caption>{{ proj.caption }}</p>
             {% endif %}
 
             <div class="case-rows">
@@ -191,9 +215,13 @@ redirect_from:
                 {% if proj.slides_url %}
                   <a href="{{ proj.slides_url }}" target="_blank" rel="noopener noreferrer">Slides ↗</a>
                 {% endif %}
-                {% for link in proj.links %}
-                  <a href="{{ link.url }}" {% if link.url contains 'http' %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }} ↗</a>
-                {% endfor %}
+                {% if proj.links %}
+                  {% for link in proj.links %}
+                    <a href="{{ link.url }}" {% if link.url contains 'http' %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }} ↗</a>
+                  {% endfor %}
+                {% elsif proj.footnote %}
+                  <span class="case-panel__meta">{{ proj.footnote }}</span>
+                {% endif %}
               </div>
             </div>
           </article>

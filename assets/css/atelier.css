@@ -2224,17 +2224,69 @@ p {
   --hairline-plate: #2a2f34;
 }
 
-/* Case media clean translucent stage inside Liquid Glass */
+/* Case media clean pure-white Nature/Nucleo gallery stage (matches P3HT/PDPP3T/NbTaTiHf videos & PyMOL renders) */
 .case-stage .case-media,
 .feature-split .case-media {
-  background: radial-gradient(75% 75% at 50% 50%, rgba(255, 255, 255, 0.88) 0%, rgba(233, 236, 239, 0.65) 100%);
+  aspect-ratio: 1200 / 620;
+  padding: 0;
+  background: #ffffff;
   border: 1px solid rgba(33, 37, 41, 0.08);
 }
 
 [data-theme="dark"] .case-stage .case-media,
 [data-theme="dark"] .feature-split .case-media {
-  background: radial-gradient(75% 75% at 50% 50%, #ced4da 0%, #adb5bd 100%);
+  background: #ffffff;
   border: 1px solid rgba(248, 249, 250, 0.16);
+}
+
+.case-media video,
+.case-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Minimal floating segmented switcher for multi-polymer projects (P3HT / PDPP3T) */
+.media-switch {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: rgba(248, 249, 250, 0.9);
+  border: 1px solid rgba(33, 37, 41, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px rgba(33, 37, 41, 0.08);
+}
+
+.media-switch__btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #495057;
+  font-family: var(--font-small);
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.media-switch__btn:hover {
+  color: #212529;
+}
+
+.media-switch__btn.is-active {
+  background: #212529;
+  color: #FFFFFC;
 }
 
 /* --------------------------------------------------------------------------

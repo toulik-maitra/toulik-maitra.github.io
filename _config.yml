@@ -159,6 +159,18 @@ exclude:
   - .jekyll-assets-cache
   - .sass-cache
   - .licenses
+  - .ipynb_checkpoints
+  - assets/media/metal_website_animation/.ipynb_checkpoints
+  - assets/media/metal_website_animation/qa_frames
+  - assets/media/metal_website_animation/sessions
+  - assets/media/metal_website_animation/data
+  - assets/media/metal_website_animation/render_mechanisms.py
+  - assets/media/metal_website_animation/embed.html
+  - assets/media/dpp_website_animation/pymol_sessions
+  - assets/media/dpp_website_animation/embed_snippet.html
+  - "*.pse"
+  - "*.pdb"
+  - "*.gif"
   - docs
   - CHANGELOG
   - Capfile

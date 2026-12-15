@@ -57,8 +57,9 @@
       const w = (u, v) => P(u, yb + v * s, v * c + lift);
       const wb = (u, v) => P(u, yb + v * s - TK * c, v * c + TK * s + lift);
       const punch = [];
+      const dotGap = Math.min(4.2, (TW - 6) / Math.max(1, N - 1));
       for (let k = 0; k < N; k++) {
-        punch.push(w(t0 + TW / 2 + (k - (N - 1) / 2) * 4.2, H + TH / 2));
+        punch.push(w(t0 + TW / 2 + (k - (N - 1) / 2) * dotGap, H + TH / 2));
       }
       return {
         back: poly(shape.map((p) => wb(p[0], p[1]))),
@@ -251,8 +252,14 @@
           b.setAttribute("aria-selected", active ? "true" : "false");
         });
         panels.forEach((p, k) => {
-          p.hidden = k !== idx;
-          p.classList.toggle("is-active", k === idx);
+          const isCurrent = k === idx;
+          p.hidden = !isCurrent;
+          p.classList.toggle("is-active", isCurrent);
+          const vid = p.querySelector("video");
+          if (vid) {
+            if (isCurrent) vid.play().catch(() => {});
+            else vid.pause();
+          }
         });
       }
 

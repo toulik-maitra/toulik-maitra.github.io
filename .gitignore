@@ -37,3 +37,15 @@ Thumbs.db
 # Ignore AI tooling artifacts
 .superpowers/
 docs/superpowers/
+
+# Ignore bulky non-web animation intermediates (keep .mp4, .webm, _poster.png tracked)
+.ipynb_checkpoints/
+assets/media/**/*.gif
+assets/media/**/*.pse
+assets/media/**/*.pdb
+assets/media/**/*.py
+assets/media/**/*.html
+assets/media/**/qa_frames/
+assets/media/**/sessions/
+assets/media/**/pymol_sessions/
+assets/media/**/data/

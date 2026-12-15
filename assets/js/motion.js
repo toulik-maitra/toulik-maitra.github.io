@@ -118,44 +118,101 @@
   }
 
   function initMediaVariants() {
-    document.querySelectorAll("[data-media-container]").forEach((box) => {
-      const buttons = box.querySelectorAll("[data-media-variant]");
+    document.querySelectorAll("[data-media-container][data-variants]").forEach((box) => {
+      const nextBtn = box.querySelector("[data-media-next]");
       const video = box.querySelector("[data-variant-video]");
-      if (!buttons.length || !video) return;
-      const scope = box.parentElement;
+      if (!nextBtn || !video) return;
+
+      let variants = [];
+      try {
+        variants = JSON.parse(box.getAttribute("data-variants") || "[]");
+      } catch (_e) {
+        return;
+      }
+      if (variants.length < 2) return;
+
+      const scope =
+        box.closest("[data-project-panel], [data-variant-scope]") || box.parentElement;
       const captionEl = scope ? scope.querySelector("[data-media-caption]") : null;
+      const titleEl = scope ? scope.querySelector("[data-variant-title]") : null;
+      const problemEl = scope ? scope.querySelector("[data-variant-problem]") : null;
+      const methodEl = scope ? scope.querySelector("[data-variant-method]") : null;
+      const descEl = scope ? scope.querySelector("[data-variant-desc]") : null;
+      const nextLabelEl = nextBtn.querySelector("[data-arrow-next-label]");
 
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if (btn.classList.contains("is-active")) return;
-          buttons.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle("is-active", active);
-            b.setAttribute("aria-selected", active ? "true" : "false");
-          });
-          const mp4 = btn.getAttribute("data-mp4");
-          const webm = btn.getAttribute("data-webm");
-          const poster = btn.getAttribute("data-poster");
-          const caption = btn.getAttribute("data-caption");
+      const textTargets = [captionEl, titleEl, problemEl, methodEl, descEl].filter(Boolean);
 
-          if (poster) video.setAttribute("poster", poster);
+      function applyVariant(idx) {
+        const current = variants[idx];
+        const upcoming = variants[(idx + 1) % variants.length];
+        box.setAttribute("data-variant-index", String(idx));
+
+        video.classList.add("is-switching");
+        textTargets.forEach((el) => el.classList.add("is-switching"));
+
+        window.setTimeout(() => {
+          if (current.poster) video.setAttribute("poster", current.poster);
           video.innerHTML = "";
-          if (mp4) {
+          if (current.mp4) {
             const s1 = document.createElement("source");
-            s1.src = mp4;
+            s1.src = current.mp4;
             s1.type = "video/mp4";
             video.appendChild(s1);
           }
-          if (webm) {
+          if (current.webm) {
             const s2 = document.createElement("source");
-            s2.src = webm;
+            s2.src = current.webm;
             s2.type = "video/webm";
             video.appendChild(s2);
           }
           video.load();
           video.play().catch(() => {});
-          if (captionEl && caption) captionEl.textContent = caption;
-        });
+
+          if (captionEl && current.caption) captionEl.textContent = current.caption;
+          if (titleEl && current.title) {
+            if (titleEl.classList.contains("ed-heading") && !titleEl.classList.contains("no-heading-split")) {
+              const t = current.title.trim();
+              const sp = t.indexOf(" ");
+              titleEl.textContent = "";
+              if (sp !== -1) {
+                const fw = document.createElement("span");
+                fw.className = "heading-first-word";
+                fw.textContent = t.slice(0, sp);
+                titleEl.appendChild(fw);
+                titleEl.appendChild(document.createTextNode(t.slice(sp)));
+              } else {
+                titleEl.textContent = t;
+              }
+            } else {
+              titleEl.textContent = current.title;
+            }
+          }
+          if (problemEl && current.problem) problemEl.textContent = current.problem;
+          if (methodEl && current.method) methodEl.textContent = current.method;
+          if (descEl && current.desc) descEl.textContent = current.desc;
+
+          if (nextLabelEl && upcoming && upcoming.label) {
+            nextLabelEl.textContent = upcoming.label;
+          }
+          if (upcoming && upcoming.label) {
+            nextBtn.setAttribute(
+              "aria-label",
+              `Switch to ${upcoming.label} animation and explanation`
+            );
+            nextBtn.title = `Next: ${upcoming.label}`;
+          }
+
+          window.requestAnimationFrame(() => {
+            video.classList.remove("is-switching");
+            textTargets.forEach((el) => el.classList.remove("is-switching"));
+          });
+        }, 150);
+      }
+
+      nextBtn.addEventListener("click", () => {
+        const idx = parseInt(box.getAttribute("data-variant-index") || "0", 10) || 0;
+        const nextIdx = (idx + 1) % variants.length;
+        applyVariant(nextIdx);
       });
     });
   }

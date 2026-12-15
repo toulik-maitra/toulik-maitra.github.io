@@ -8,7 +8,7 @@
 
   const {
     Cam, clamp, facing, fillet, fit, hull, open, poly, proj, rad, ringAt, rrect, run, seg,
-    tdone, tset, tval, tween, disposer, mk, place, pointer, reflect, register, tour, inject, unproj,
+    tdone, tset, tval, tween, disposer, mk, place, pointer, reflect, register, inject, unproj,
   } = window.HL;
 
   function mountProjectRiffle({ stage, svg, read, items, onSelect }) {
@@ -234,7 +234,6 @@
 
       const stage = el.querySelector(".hl-stage");
       const read = el.querySelector(".hl-read");
-      const playBtn = el.querySelector(".hl-play-btn");
       if (!stage || !read) return;
 
       stage.setAttribute("data-hairline", "project-riffle");
@@ -273,32 +272,6 @@
         btn.addEventListener("click", activate);
         btn.addEventListener("mouseenter", activate);
       });
-
-      let activeTour = null;
-      const startTour = () => {
-        if (activeTour) return;
-        activeTour = tour(stage, api.tourStops);
-        if (playBtn) {
-          playBtn.setAttribute("aria-pressed", "true");
-          playBtn.textContent = "Pause";
-        }
-      };
-      const stopTour = () => {
-        if (!activeTour) return;
-        activeTour.stop();
-        activeTour = null;
-        if (playBtn) {
-          playBtn.setAttribute("aria-pressed", "false");
-          playBtn.textContent = "Tour";
-        }
-      };
-
-      if (playBtn) {
-        playBtn.addEventListener("click", () => {
-          if (activeTour) stopTour();
-          else startTour();
-        });
-      }
     });
   }
 

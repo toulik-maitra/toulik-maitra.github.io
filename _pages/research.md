@@ -7,53 +7,48 @@ subtitle: "Connecting molecular vibrations, crystal packing, and atom-resolved p
 wide: true
 ---
 
-<section class="liquid-glass feature-split" style="margin-bottom: 2.75rem;" data-reveal>
+<section class="liquid-glass feature-split" style="margin-bottom: 2.75rem;" data-reveal data-variant-scope>
   <div>
-    <div class="case-media" style="aspect-ratio: 1200 / 620; margin-bottom: 0.55rem;" data-media-container>
-      <div class="media-switch" role="tablist" aria-label="Polymer animation switcher">
-        <button type="button"
-                class="media-switch__btn is-active"
-                role="tab"
-                aria-selected="true"
-                data-media-variant
-                data-mp4="/assets/media/p3ht_web_animation/p3ht_glass_modes.mp4"
-                data-webm="/assets/media/p3ht_web_animation/p3ht_glass_modes.webm"
-                data-poster="/assets/media/p3ht_web_animation/p3ht_glass_modes_poster.png"
-                data-caption="P3HT finite-temperature polymer packing and coupled vibrational modes validated against inelastic neutron scattering.">
-          P3HT
-        </button>
-        <button type="button"
-                class="media-switch__btn"
-                role="tab"
-                aria-selected="false"
-                data-media-variant
-                data-mp4="/assets/media/dpp_website_animation/pdpp3t_modes_showcase.mp4"
-                data-webm="/assets/media/dpp_website_animation/pdpp3t_modes_showcase.webm"
-                data-poster="/assets/media/dpp_website_animation/pdpp3t_modes_poster.png"
-                data-caption="PDPP3T stacked polymer crystal and key π-stack shear, side-chain torsion, and backbone polaron vibrational modes.">
-          PDPP3T
-        </button>
-      </div>
-      <video autoplay loop muted playsinline preload="metadata" poster="/assets/media/p3ht_web_animation/p3ht_glass_modes_poster.png" data-variant-video>
-        <source src="/assets/media/p3ht_web_animation/p3ht_glass_modes.mp4" type="video/mp4">
-        <source src="/assets/media/p3ht_web_animation/p3ht_glass_modes.webm" type="video/webm">
+    <div class="case-media" style="margin-bottom: 0.55rem;" data-media-container data-variant-index="0" data-variants='[{"label":"P3HT","title":"Side-Chain Interlocking in P3HT","mp4":"/assets/media/p3ht_web_animation/p3ht_glass_modes.mp4","webm":"/assets/media/p3ht_web_animation/p3ht_glass_modes.webm","poster":"/assets/media/p3ht_web_animation/p3ht_glass_modes_poster.png","caption":"P3HT finite-temperature polymer packing and coupled vibrational modes validated against inelastic neutron scattering.","desc":"Verified against cryogenic-to-room-temperature neutron scattering, full-atom simulations show flexible side chains supply 96% of the force restraining interchain sliding in P3HT, raising intrinsic charge mobility by more than 10 times while favoring looser room-temperature packing. Deuteration shifts single-crystal mobility by less than 15%, attributing earlier 20-fold drops to film morphology."},{"label":"PDPP3T","title":"Side-Chain Shear Stiffness in PDPP3T","mp4":"/assets/media/dpp_website_animation/pdpp3t_modes_showcase.mp4","webm":"/assets/media/dpp_website_animation/pdpp3t_modes_showcase.webm","poster":"/assets/media/dpp_website_animation/pdpp3t_modes_poster.png","caption":"PDPP3T stacked polymer crystal and key \u03c0-stack shear, side-chain torsion, and backbone polaron vibrational modes.","desc":"Pairing neutron vibrational spectroscopy with machine-learned full-atom simulations and selective side-chain deuteration in PDPP3T shows interlocking side chains supply 83\u201397% of interchain shear stiffness. Because room-temperature sliding scales with stiffness rather than atomic mass, deuterated branches leave charge transport unchanged and establish a design rule to stiffen side-chain contacts."}]'>
+      <video autoplay loop muted playsinline preload="metadata" poster="/assets/media/p3ht_web_animation/p3ht_glass_modes_poster.png?v={{ site.time | date: '%s' }}" data-variant-video>
+        <source src="/assets/media/p3ht_web_animation/p3ht_glass_modes.mp4?v={{ site.time | date: '%s' }}" type="video/mp4">
+        <source src="/assets/media/p3ht_web_animation/p3ht_glass_modes.webm?v={{ site.time | date: '%s' }}" type="video/webm">
       </video>
+      <button type="button"
+              class="media-arrow"
+              data-media-next
+              aria-label="Switch to PDPP3T animation and explanation"
+              title="Next: PDPP3T">
+        <span class="media-arrow__inner">
+          <svg class="media-arrow__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="tmArrowGrad-research" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6c757d"/>
+                <stop offset="55%" stop-color="#343a40"/>
+                <stop offset="100%" stop-color="#212529"/>
+              </linearGradient>
+            </defs>
+            <path d="M9.5 5.5 18.5 14l-9 8.5" stroke="url(#tmArrowGrad-research)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="media-arrow__next" data-arrow-next-label>PDPP3T</span>
+        </span>
+      </button>
     </div>
     <p class="case-media__caption" style="margin-bottom:0;" data-media-caption>P3HT finite-temperature polymer packing and coupled vibrational modes validated against inelastic neutron scattering.</p>
   </div>
 
   <div class="feature-split__copy">
     <div class="section-kicker">Latest Project · Neutron Spectroscopy &amp; ML-MD</div>
-    <h2 class="feature-split__title ed-heading">Side-Chain Interlocking in Conducting Polymers</h2>
-    <p class="feature-split__desc">
-      Pairing inelastic neutron scattering from cryogenic to room temperature with quantum calculations, machine-learned full-atom simulations, and selective deuteration across P3HT and PDPP3T, we show that interlocking alkyl side chains supply 96% of the interchain shear restraint in P3HT (83–97% in PDPP3T), boosting intrinsic charge mobility by more than 10× while governing room-temperature packing stability and explaining why deuteration leaves intrinsic single-crystal transport nearly unchanged.
+    <h2 class="feature-split__title ed-heading" data-variant-title>Side-Chain Interlocking in P3HT</h2>
+    <p class="feature-split__desc" data-variant-desc>
+      Verified against cryogenic-to-room-temperature neutron scattering, full-atom simulations show flexible side chains supply 96% of the force restraining interchain sliding in P3HT, raising intrinsic charge mobility by more than 10 times while favoring looser room-temperature packing. Deuteration shifts single-crystal mobility by less than 15%, attributing earlier 20-fold drops to film morphology.
     </p>
     <div class="hero-actions" style="margin-bottom:0;margin-top:0.25rem;">
       <a class="btn-pill btn-pill--primary" href="/#projects">
-        Explore All 7 Projects →
+        <span>Explore All 7 Projects</span> {% include icon-arrow-right.html %}
       </a>
       <a class="btn-pill liquid-glass" href="https://doi.org/10.48550/arxiv.2606.09647" target="_blank" rel="noopener noreferrer">
-        Recent arXiv 2606.09647 ↗
+        <span>Recent arXiv 2606.09647</span> {% include icon-arrow-up-right.html %}
       </a>
     </div>
   </div>
@@ -90,7 +85,7 @@ wide: true
       <h2 class="section-title ed-heading">All Publications</h2>
     </div>
     <a class="btn-pill liquid-glass" href="https://scholar.google.com/citations?user=uno6C3UAAAAJ&sortby=pubdate" target="_blank" rel="noopener noreferrer">
-      Google Scholar ↗
+      <span>Google Scholar</span> {% include icon-arrow-up-right.html %}
     </a>
   </div>
 
@@ -105,7 +100,7 @@ wide: true
         </div>
         <span class="pub-row__action">
           <span class="pub-badge {% if pub.badge == 'First Author' %}pub-badge--first{% endif %}">{{ pub.badge }}</span>
-          <span class="pub-arrow" aria-hidden="true">↗</span>
+          <span class="pub-arrow" aria-hidden="true">{% include icon-arrow-up-right.html %}</span>
         </span>
       </a>
     {% endfor %}
@@ -124,7 +119,7 @@ wide: true
     <tbody>
       <tr>
         <td>
-          <span class="data-table__title"><a href="https://engineering.ucdavis.edu/news/beyond-silicon-modeling-materials-behind-future-electronics" target="_blank" rel="noopener noreferrer" style="border-bottom:1px solid var(--border-strong);">Beyond Silicon: Modeling Materials Behind Future Electronics ↗</a></span>
+          <span class="data-table__title"><a href="https://engineering.ucdavis.edu/news/beyond-silicon-modeling-materials-behind-future-electronics" target="_blank" rel="noopener noreferrer" style="border-bottom:1px solid var(--border-strong);">Beyond Silicon: Modeling Materials Behind Future Electronics {% include icon-arrow-up-right.html %}</a></span>
           <span class="data-table__sub">UC Davis College of Engineering · Press Feature on organic semiconductor modeling</span>
         </td>
         <td class="data-table__date">Feature</td>

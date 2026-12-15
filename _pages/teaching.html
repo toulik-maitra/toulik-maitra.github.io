@@ -29,7 +29,7 @@ permalink: /teaching/
         <div class="course-card__excerpt" style="margin-top:0.35rem;">
           {{ post.excerpt | markdownify }}
         </div>
-        <a class="course-card__link" style="display:inline-block;margin-top:0.55rem;" href="{{ post.url | relative_url }}">Read Notes &amp; Evaluation ↗</a>
+        <a class="course-card__link" style="display:inline-flex;align-items:center;gap:0.25rem;margin-top:0.55rem;" href="{{ post.url | relative_url }}"><span>Read Notes &amp; Evaluation</span> {% include icon-arrow-up-right.html %}</a>
       </div>
     </article>
   {% endfor %}

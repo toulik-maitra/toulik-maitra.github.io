@@ -133,7 +133,6 @@ redirect_from:
           <div class="hl-stage"></div>
           <div class="hl-plate__foot">
             <span class="hl-caption">Select a Plate to Inspect Project</span>
-            <button type="button" class="hl-play-btn liquid-glass" aria-pressed="false">Tour</button>
           </div>
         </div>
 
@@ -162,37 +161,42 @@ redirect_from:
               <span class="case-panel__meta">{{ proj.status }}</span>
             </div>
 
-            <h3 class="case-panel__title no-heading-split">{{ proj.title }}</h3>
+            <h3 class="case-panel__title no-heading-split" data-variant-title>{{ proj.title }}</h3>
 
-            <div class="case-media" data-media-container>
+            <div class="case-media" data-media-container{% if proj.media_variants %} data-variants="{{ proj.media_variants | jsonify | escape }}" data-variant-index="0"{% endif %}>
               {% if proj.media_variants %}
                 {% assign first_v = proj.media_variants | first %}
-                <div class="media-switch" role="tablist" aria-label="Polymer animation switcher">
-                  {% for v in proj.media_variants %}
-                    <button type="button"
-                            class="media-switch__btn {% if forloop.first %}is-active{% endif %}"
-                            role="tab"
-                            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-                            data-media-variant
-                            data-mp4="{{ v.mp4 }}"
-                            data-webm="{{ v.webm }}"
-                            data-poster="{{ v.poster }}"
-                            data-caption="{{ v.caption | escape }}">
-                      {{ v.label }}
-                    </button>
-                  {% endfor %}
-                </div>
-                <video autoplay loop muted playsinline preload="metadata" poster="{{ first_v.poster }}" data-variant-video>
-                  <source src="{{ first_v.mp4 }}" type="video/mp4">
-                  {% if first_v.webm %}<source src="{{ first_v.webm }}" type="video/webm">{% endif %}
+                {% assign second_v = proj.media_variants[1] %}
+                <video autoplay loop muted playsinline preload="metadata" poster="{{ first_v.poster }}?v={{ site.time | date: '%s' }}" data-variant-video>
+                  <source src="{{ first_v.mp4 }}?v={{ site.time | date: '%s' }}" type="video/mp4">
+                  {% if first_v.webm %}<source src="{{ first_v.webm }}?v={{ site.time | date: '%s' }}" type="video/webm">{% endif %}
                 </video>
+                <button type="button"
+                        class="media-arrow"
+                        data-media-next
+                        aria-label="Switch to {{ second_v.label }} animation and explanation"
+                        title="Next: {{ second_v.label }}">
+                  <span class="media-arrow__inner">
+                    <svg class="media-arrow__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="tmArrowGrad-{{ proj.id }}" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#6c757d"/>
+                          <stop offset="55%" stop-color="#343a40"/>
+                          <stop offset="100%" stop-color="#212529"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M9.5 5.5 18.5 14l-9 8.5" stroke="url(#tmArrowGrad-{{ proj.id }})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="media-arrow__next" data-arrow-next-label>{{ second_v.label }}</span>
+                  </span>
+                </button>
               {% elsif proj.media_video %}
-                <video autoplay loop muted playsinline preload="metadata" {% if proj.media_poster %}poster="{{ proj.media_poster }}"{% endif %}>
-                  <source src="{{ proj.media_video }}" type="video/mp4">
-                  {% if proj.media_webm %}<source src="{{ proj.media_webm }}" type="video/webm">{% endif %}
+                <video autoplay loop muted playsinline preload="metadata" {% if proj.media_poster %}poster="{{ proj.media_poster }}?v={{ site.time | date: '%s' }}"{% endif %}>
+                  <source src="{{ proj.media_video }}?v={{ site.time | date: '%s' }}" type="video/mp4">
+                  {% if proj.media_webm %}<source src="{{ proj.media_webm }}?v={{ site.time | date: '%s' }}" type="video/webm">{% endif %}
                 </video>
               {% elsif proj.media_image %}
-                <img src="{{ proj.media_image }}" alt="{{ proj.title }}">
+                <img src="{{ proj.media_image }}?v={{ site.time | date: '%s' }}" alt="{{ proj.title }}">
               {% endif %}
             </div>
             {% if proj.caption %}
@@ -202,22 +206,22 @@ redirect_from:
             <div class="case-rows">
               <div class="case-row">
                 <span class="case-row__label">Problem</span>
-                <p class="case-row__val">{{ proj.problem }}</p>
+                <p class="case-row__val" data-variant-problem>{{ proj.problem }}</p>
               </div>
               <div class="case-row">
                 <span class="case-row__label">Method</span>
-                <p class="case-row__val">{{ proj.method }}</p>
+                <p class="case-row__val" data-variant-method>{{ proj.method }}</p>
               </div>
             </div>
 
             <div class="case-panel__foot">
               <div class="project-links">
                 {% if proj.slides_url %}
-                  <a href="{{ proj.slides_url }}" target="_blank" rel="noopener noreferrer">Slides ↗</a>
+                  <a href="{{ proj.slides_url }}" target="_blank" rel="noopener noreferrer">Slides {% include icon-arrow-up-right.html %}</a>
                 {% endif %}
                 {% if proj.links %}
                   {% for link in proj.links %}
-                    <a href="{{ link.url }}" {% if link.url contains 'http' %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }} ↗</a>
+                    <a href="{{ link.url }}" {% if link.url contains 'http' %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }} {% include icon-arrow-up-right.html %}</a>
                   {% endfor %}
                 {% elsif proj.footnote %}
                   <span class="case-panel__meta">{{ proj.footnote }}</span>
@@ -242,8 +246,8 @@ redirect_from:
         <h2 class="section-title ed-heading">Recent Papers</h2>
       </div>
       <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
-        <a class="btn-pill liquid-glass" href="/research/">All 12 Publications &amp; Awards →</a>
-        <a class="btn-pill liquid-glass" href="https://scholar.google.com/citations?user=uno6C3UAAAAJ&sortby=pubdate" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+        <a class="btn-pill liquid-glass" href="/research/"><span>All 12 Publications &amp; Awards</span> {% include icon-arrow-right.html %}</a>
+        <a class="btn-pill liquid-glass" href="https://scholar.google.com/citations?user=uno6C3UAAAAJ&sortby=pubdate" target="_blank" rel="noopener noreferrer"><span>Google Scholar</span> {% include icon-arrow-up-right.html %}</a>
       </div>
     </div>
 
@@ -259,7 +263,7 @@ redirect_from:
             </div>
             <span class="pub-row__action">
               <span class="pub-badge {% if pub.badge == 'First Author' %}pub-badge--first{% endif %}">{{ pub.badge }}</span>
-              <span class="pub-arrow" aria-hidden="true">↗</span>
+              <span class="pub-arrow" aria-hidden="true">{% include icon-arrow-up-right.html %}</span>
             </span>
           </a>
         {% endif %}
@@ -287,7 +291,7 @@ redirect_from:
         <p class="cap-col__desc">
           Profiled by the UC Davis College of Engineering on computational modeling of organic semiconductors, thermal vibrations, and electronic polarization.
         </p>
-        <a class="milestone-link" href="https://engineering.ucdavis.edu/news/beyond-silicon-modeling-materials-behind-future-electronics" target="_blank" rel="noopener noreferrer">Read Feature ↗</a>
+        <a class="milestone-link" href="https://engineering.ucdavis.edu/news/beyond-silicon-modeling-materials-behind-future-electronics" target="_blank" rel="noopener noreferrer">Read Feature {% include icon-arrow-up-right.html %}</a>
       </div>
 
       <div class="milestone-cell">
@@ -331,7 +335,7 @@ redirect_from:
       </div>
       <div class="hero-actions closing-band__actions" style="margin-bottom:0;">
         <a class="btn-pill btn-pill--primary" href="mailto:toulikchemaitra@gmail.com">Email toulikchemaitra@gmail.com</a>
-        <a class="btn-pill liquid-glass" href="/files/resume.pdf" target="_blank" rel="noopener noreferrer">Download CV ↗</a>
+        <a class="btn-pill liquid-glass" href="/files/resume.pdf" target="_blank" rel="noopener noreferrer"><span>Download CV</span> {% include icon-arrow-up-right.html %}</a>
       </div>
     </div>
   </div>

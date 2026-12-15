@@ -768,27 +768,49 @@ p {
 .case-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 8.2;
+  aspect-ratio: 1200 / 620;
   border-radius: 10px;
-  border: 1px solid var(--border-subtle);
-  background: radial-gradient(75% 75% at 50% 50%, #e9ecef 0%, #dee2e6 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.15rem 1.5rem;
+  border: 1px solid rgba(33, 37, 41, 0.08);
+  background: #ffffff;
+  display: block;
+  padding: 0;
   margin-bottom: 0.55rem;
   overflow: hidden;
 }
 
-[data-theme="light"] .case-media {
-  background: radial-gradient(75% 75% at 50% 50%, #f8f9fa 0%, #e9ecef 100%);
+[data-theme="dark"] .case-media {
+  background: #ffffff;
+  border: 1px solid rgba(248, 249, 250, 0.16);
 }
 
 .case-media img,
 .case-media video {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.22s ease;
+}
+
+.case-media video.is-switching,
+[data-media-caption].is-switching,
+[data-variant-title].is-switching,
+[data-variant-problem].is-switching,
+[data-variant-method].is-switching,
+[data-variant-desc].is-switching {
+  opacity: 0.18;
+}
+
+[data-media-caption],
+[data-variant-title],
+[data-variant-problem],
+[data-variant-method],
+[data-variant-desc] {
+  transition: opacity 0.22s ease;
 }
 
 .case-media .img-for-light { display: none; }
@@ -1440,16 +1462,29 @@ p {
 
 .project-links {
   display: inline-flex;
-  gap: 0.85rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.95rem;
   font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 500;
 }
 
 .project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
   color: var(--ink);
   border-bottom: 1px solid var(--border-strong);
   padding-bottom: 1px;
+}
+
+.ui-arrow {
+  width: 0.88em;
+  height: 0.88em;
+  display: inline-block;
+  vertical-align: -0.1em;
+  flex-shrink: 0;
 }
 
 .project-links a:hover {
@@ -1661,7 +1696,10 @@ p {
 }
 
 .pub-arrow {
-  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
   color: var(--ink-muted);
   transition: transform 0.2s ease, color 0.2s ease;
 }
@@ -2111,6 +2149,32 @@ p {
   .contact-journey {
     grid-template-columns: 1fr;
   }
+  .case-stage,
+  .feature-split {
+    padding: 1.1rem 1rem;
+    gap: 1.25rem;
+  }
+  .case-panel__title {
+    font-size: 1.32rem;
+  }
+  .case-tab {
+    padding: 0.58rem 0.78rem;
+  }
+  .hl-plate {
+    padding: 0.85rem;
+  }
+  .btn-pill {
+    max-width: 100%;
+    font-size: 0.94rem;
+    padding: 0.5rem 0.92rem;
+  }
+  .data-table td {
+    padding: 0.85rem 0.4rem 0.85rem 0;
+  }
+  .data-table__date {
+    white-space: nowrap;
+    font-size: 0.86rem;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -2224,7 +2288,7 @@ p {
   --hairline-plate: #2a2f34;
 }
 
-/* Case media clean pure-white Nature/Nucleo gallery stage (matches P3HT/PDPP3T/NbTaTiHf videos & PyMOL renders) */
+/* Case media full-bleed Nature/Nucleo stage + sleek right-edge gradient arrow switcher */
 .case-stage .case-media,
 .feature-split .case-media {
   aspect-ratio: 1200 / 620;
@@ -2239,54 +2303,89 @@ p {
   border: 1px solid rgba(248, 249, 250, 0.16);
 }
 
-.case-media video,
-.case-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-/* Minimal floating segmented switcher for multi-polymer projects (P3HT / PDPP3T) */
-.media-switch {
+.media-arrow {
   position: absolute;
-  top: 0.65rem;
-  right: 0.65rem;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 64px;
   z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.18rem;
-  padding: 0.2rem;
-  border-radius: 999px;
-  background: rgba(248, 249, 250, 0.9);
-  border: 1px solid rgba(33, 37, 41, 0.14);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 4px 14px rgba(33, 37, 41, 0.08);
-}
-
-.media-switch__btn {
   appearance: none;
+  -webkit-appearance: none;
   border: none;
-  background: transparent;
-  color: #495057;
-  font-family: var(--font-small);
-  font-size: 0.92rem;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  padding: 0.34rem 0.72rem;
-  border-radius: 999px;
+  padding: 0 0.52rem 0 1.15rem;
+  margin: 0;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(222, 226, 230, 0.28) 48%,
+    rgba(173, 181, 189, 0.48) 100%
+  );
+  transition: background 0.28s ease, width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.media-switch__btn:hover {
-  color: #212529;
+.media-arrow:hover,
+.media-arrow:focus-visible {
+  width: 78px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(173, 181, 189, 0.4) 44%,
+    rgba(73, 80, 87, 0.36) 100%
+  );
+  outline: none;
 }
 
-.media-switch__btn.is-active {
-  background: #212529;
-  color: #FFFFFC;
+.media-arrow__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.media-arrow:hover .media-arrow__inner,
+.media-arrow:focus-visible .media-arrow__inner {
+  transform: translateX(3px);
+}
+
+.media-arrow__icon {
+  width: 26px;
+  height: 26px;
+  display: block;
+  filter: drop-shadow(0 1px 4px rgba(255, 255, 255, 0.85));
+}
+
+.media-arrow__next {
+  font-family: var(--font-small);
+  font-size: 0.84rem;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: #343a40;
+  opacity: 0.88;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .media-arrow {
+    width: 58px;
+    padding: 0 0.45rem 0 0.9rem;
+  }
+  .media-arrow:hover,
+  .media-arrow:focus-visible {
+    width: 66px;
+  }
+  .media-arrow__icon {
+    width: 22px;
+    height: 22px;
+  }
+  .media-arrow__next {
+    font-size: 0.74rem;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -3176,6 +3275,9 @@ p {
 .milestone-link {
   margin-top: 0.35rem;
   align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
   font-family: var(--font-display);
   font-size: 0.92rem;
   font-weight: 500;

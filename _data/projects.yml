@@ -6,8 +6,22 @@
 #   media_image -> PyMOL flat-matte Nature/Nucleo 3D structure render (1200x620)
 #   slides_url  -> optional direct "Slides" link
 
-- id: polymer-sidechain-locking
+- id: conformal-ir-opd
   number: "01"
+  short: "IR Photodetectors"
+  status: "UC Davis"
+  domain: "Nanophotonics & Organic Photodetectors"
+  title: "Conformal Nanoimprinted Waveguides for Organic Infrared Photodetectors"
+  problem: "Organic charge-transfer infrared photodetectors suffer from weak sub-bandgap absorption across a ~10 nm donor/acceptor interface. Thin vertical microcavities blue-shift with angle, leak current, and demand pixel-by-pixel thickness tuning, whereas thick planar junctions waste over 98% of infrared light and expose insulating edge-on (100) alkyl chains that weaken charge-transfer coupling."
+  method: "We apply conformal sinusoidal and 2D crossed-dome nanoimprinting to thick P3HT/PNDI-2T junctions, guided by calibrated full-wave 1D/2D RCWA design rules across 27 devices and 12 AFM scans. The thick donor rejects visible light by over 60 dB with gigaohm dark resistance, the conformal grating traps infrared light via lateral guided modes and Glass-TIR at the λ/(4n) mirror antinode, and imprint shear aligns chains toward face-on (010) π–π stacking to lift 900 nm EQE by 5–6× and enable 3.8–6.9 nm pitch-only narrowband tuning across 943–1531 nm."
+  media_video: "/assets/media/optics_website_animation/conformal_opd_showcase.mp4"
+  media_webm: "/assets/media/optics_website_animation/conformal_opd_showcase.webm"
+  media_poster: "/assets/media/optics_website_animation/conformal_opd_poster.png"
+  caption: "Conformal sinusoidal P3HT/PNDI-2T organic photodetector stack illustrating lateral guided-mode and Glass-TIR infrared trapping with shear-induced face-on (010) π–π alignment."
+  footnote: "Manuscript in Preparation · Full-Wave RCWA & Conformal Nanoimprinting"
+
+- id: polymer-sidechain-locking
+  number: "02"
   short: "P3HT & DPP"
   status: "UC Davis · ORNL"
   domain: "Conducting Polymers & Neutron Spectroscopy"
@@ -35,7 +49,7 @@
   footnote: "Manuscript in Preparation · Neutron Scattering & Machine-Learned MD"
 
 - id: nbtatihf-lattice-dynamics
-  number: "02"
+  number: "03"
   short: "NbTaTiHf Alloy"
   status: "UC Davis · ORNL"
   domain: "Refractory Alloys & Lattice Dynamics"
@@ -49,7 +63,7 @@
   footnote: "Manuscript in Preparation · Cryogenic Neutron Scattering & DFT"
 
 - id: spark-polarizable-ff
-  number: "03"
+  number: "04"
   short: "Polarizable FF"
   status: "Merck Electronics · VOTCA · Collaboration"
   domain: "Optical Modeling & Polarizable Force Fields"
@@ -65,7 +79,7 @@
       url: "https://www.votca.org/"
 
 - id: bdt-fluorination
-  number: "04"
+  number: "05"
   short: "BDT Phonons"
   status: "UC Davis · ORNL · Univ. of Kentucky"
   domain: "Spectroscopy & Charge Transport"
@@ -81,7 +95,7 @@
       url: "https://doi.org/10.1021/acs.chemmater.4c00640"
 
 - id: svd-dynamic-disorder
-  number: "05"
+  number: "06"
   short: "SVD Disorder"
   status: "UC Davis · Iowa State · ORNL"
   domain: "Molecular Crystals & Vibrational Analysis"
@@ -95,7 +109,7 @@
       url: "https://doi.org/10.26434/chemrxiv.15009367/v1"
 
 - id: spinel-photoelectrodes
-  number: "06"
+  number: "07"
   short: "Spinel Oxides"
   status: "Univ. of Calcutta · Jadavpur Univ. · IIT Kharagpur"
   domain: "Photoelectrochemical Heterojunctions"
@@ -115,7 +129,7 @@
       url: "https://doi.org/10.1557/adv.2020.316"
 
 - id: moo3-membrane-transport
-  number: "07"
+  number: "08"
   short: "MoO₃ & Transport"
   status: "Univ. of Calcutta"
   domain: "Photovoltaic Electrodes & Transport Modeling"

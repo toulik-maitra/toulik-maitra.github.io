@@ -168,6 +168,8 @@ exclude:
   - assets/media/metal_website_animation/embed.html
   - assets/media/dpp_website_animation/pymol_sessions
   - assets/media/dpp_website_animation/embed_snippet.html
+  - assets/media/optics_website_animation/pymol_sessions
+  - assets/media/optics_website_animation/embed_snippet.html
   - "*.pse"
   - "*.pdb"
   - "*.gif"

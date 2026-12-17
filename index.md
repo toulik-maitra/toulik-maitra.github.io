@@ -128,7 +128,7 @@ redirect_from:
         <div class="hl-plate liquid-glass" data-hl-figure="project-riffle">
           <div class="hl-plate__bar">
             <span class="hl-name">Projects</span>
-            <span class="hl-read">01 · P3HT &amp; DPP</span>
+            <span class="hl-read">01 · IR Photodetectors</span>
           </div>
           <div class="hl-stage"></div>
           <div class="hl-plate__foot">

@@ -7,45 +7,26 @@ subtitle: "Connecting molecular vibrations, crystal packing, and atom-resolved p
 wide: true
 ---
 
-<section class="liquid-glass feature-split" style="margin-bottom: 2.75rem;" data-reveal data-variant-scope>
+<section class="liquid-glass feature-split" style="margin-bottom: 2.75rem;" data-reveal>
   <div>
-    <div class="case-media" style="margin-bottom: 0.55rem;" data-media-container data-variant-index="0" data-variants='[{"label":"P3HT","title":"Side-Chain Interlocking in P3HT","mp4":"/assets/media/p3ht_web_animation/p3ht_glass_modes.mp4","webm":"/assets/media/p3ht_web_animation/p3ht_glass_modes.webm","poster":"/assets/media/p3ht_web_animation/p3ht_glass_modes_poster.png","caption":"P3HT finite-temperature polymer packing and coupled vibrational modes validated against inelastic neutron scattering.","desc":"Verified against cryogenic-to-room-temperature neutron scattering, full-atom simulations show flexible side chains supply 96% of the force restraining interchain sliding in P3HT, raising intrinsic charge mobility by more than 10 times while favoring looser room-temperature packing. Deuteration shifts single-crystal mobility by less than 15%, attributing earlier 20-fold drops to film morphology."},{"label":"PDPP3T","title":"Side-Chain Shear Stiffness in PDPP3T","mp4":"/assets/media/dpp_website_animation/pdpp3t_modes_showcase.mp4","webm":"/assets/media/dpp_website_animation/pdpp3t_modes_showcase.webm","poster":"/assets/media/dpp_website_animation/pdpp3t_modes_poster.png","caption":"PDPP3T stacked polymer crystal and key \u03c0-stack shear, side-chain torsion, and backbone polaron vibrational modes.","desc":"Pairing neutron vibrational spectroscopy with machine-learned full-atom simulations and selective side-chain deuteration in PDPP3T shows interlocking side chains supply 83\u201397% of interchain shear stiffness. Because room-temperature sliding scales with stiffness rather than atomic mass, deuterated branches leave charge transport unchanged and establish a design rule to stiffen side-chain contacts."}]'>
-      <video autoplay loop muted playsinline preload="metadata" poster="/assets/media/p3ht_web_animation/p3ht_glass_modes_poster.png?v={{ site.time | date: '%s' }}" data-variant-video>
-        <source src="/assets/media/p3ht_web_animation/p3ht_glass_modes.mp4?v={{ site.time | date: '%s' }}" type="video/mp4">
-        <source src="/assets/media/p3ht_web_animation/p3ht_glass_modes.webm?v={{ site.time | date: '%s' }}" type="video/webm">
+    <div class="case-media" style="margin-bottom: 0.55rem;">
+      <video autoplay loop muted playsinline preload="metadata" poster="/assets/media/optics_website_animation/conformal_opd_poster.png?v={{ site.time | date: '%s' }}">
+        <source src="/assets/media/optics_website_animation/conformal_opd_showcase.mp4?v={{ site.time | date: '%s' }}" type="video/mp4">
+        <source src="/assets/media/optics_website_animation/conformal_opd_showcase.webm?v={{ site.time | date: '%s' }}" type="video/webm">
       </video>
-      <button type="button"
-              class="media-arrow"
-              data-media-next
-              aria-label="Switch to PDPP3T animation and explanation"
-              title="Next: PDPP3T">
-        <span class="media-arrow__inner">
-          <svg class="media-arrow__icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="tmArrowGrad-research" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#6c757d"/>
-                <stop offset="55%" stop-color="#343a40"/>
-                <stop offset="100%" stop-color="#212529"/>
-              </linearGradient>
-            </defs>
-            <path d="M9.5 5.5 18.5 14l-9 8.5" stroke="url(#tmArrowGrad-research)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="media-arrow__next" data-arrow-next-label>PDPP3T</span>
-        </span>
-      </button>
     </div>
-    <p class="case-media__caption" style="margin-bottom:0;" data-media-caption>P3HT finite-temperature polymer packing and coupled vibrational modes validated against inelastic neutron scattering.</p>
+    <p class="case-media__caption" style="margin-bottom:0;">Conformal sinusoidal P3HT/PNDI-2T organic photodetector stack illustrating lateral guided-mode and Glass-TIR infrared trapping with shear-induced face-on (010) π–π alignment.</p>
   </div>
 
   <div class="feature-split__copy">
-    <div class="section-kicker">Latest Project · Neutron Spectroscopy &amp; ML-MD</div>
-    <h2 class="feature-split__title ed-heading" data-variant-title>Side-Chain Interlocking in P3HT</h2>
-    <p class="feature-split__desc" data-variant-desc>
-      Verified against cryogenic-to-room-temperature neutron scattering, full-atom simulations show flexible side chains supply 96% of the force restraining interchain sliding in P3HT, raising intrinsic charge mobility by more than 10 times while favoring looser room-temperature packing. Deuteration shifts single-crystal mobility by less than 15%, attributing earlier 20-fold drops to film morphology.
+    <div class="section-kicker">Latest Project · Nanophotonics &amp; RCWA Optical Modeling</div>
+    <h2 class="feature-split__title ed-heading">Conformal Nanoimprinted Infrared Photodetectors</h2>
+    <p class="feature-split__desc">
+      Applying conformal sinusoidal and 2D crossed-dome nanoimprinting to thick P3HT/PNDI-2T junctions alongside calibrated full-wave 1D/2D RCWA modeling (27 devices, 12 AFM scans) blocks visible light by over 60 dB with gigaohm dark resistance while trapping infrared light via lateral guided modes and Glass-TIR at the λ/(4n) antinode. Imprint shear aligns polymer chains toward face-on (010) π–π stacking, lifting 900 nm EQE by 5–6× experimentally and enabling 3.8–6.9 nm pitch-only narrowband tuning across 943–1531 nm.
     </p>
     <div class="hero-actions" style="margin-bottom:0;margin-top:0.25rem;">
       <a class="btn-pill btn-pill--primary" href="/#projects">
-        <span>Explore All 7 Projects</span> {% include icon-arrow-right.html %}
+        <span>Explore All 8 Projects</span> {% include icon-arrow-right.html %}
       </a>
       <a class="btn-pill liquid-glass" href="https://doi.org/10.48550/arxiv.2606.09647" target="_blank" rel="noopener noreferrer">
         <span>Recent arXiv 2606.09647</span> {% include icon-arrow-up-right.html %}
